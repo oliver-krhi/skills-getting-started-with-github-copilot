@@ -38,6 +38,78 @@ activities = {
         "schedule": "Mondays, Wednesdays, Fridays, 2:00 PM - 3:00 PM",
         "max_participants": 30,
         "participants": ["john@mergington.edu", "olivia@mergington.edu"]
+    },
+    "Soccer Team": {
+        "description": "Practice teamwork and compete in soccer matches",
+        "schedule": "Tuesdays and Thursdays, 4:00 PM - 5:30 PM",
+        "max_participants": 18,
+        "participants": ["liam@mergington.edu", "ava@mergington.edu"]
+    },
+    "Basketball Team": {
+        "description": "Improve shooting and ball handling skills through team practice",
+        "schedule": "Wednesdays, 3:30 PM - 5:00 PM",
+        "max_participants": 15,
+        "participants": ["noah@mergington.edu", "mia@mergington.edu"]
+    },
+    "Drama Club": {
+        "description": "Explore acting, stage performance, and theater production",
+        "schedule": "Mondays, 3:30 PM - 5:00 PM",
+        "max_participants": 16,
+        "participants": ["isabella@mergington.edu", "ethan@mergington.edu"]
+    },
+    "School Band": {
+        "description": "Learn instruments and perform at school events",
+        "schedule": "Thursdays, 3:30 PM - 5:00 PM",
+        "max_participants": 20,
+        "participants": ["amelia@mergington.edu", "lucas@mergington.edu"]
+    },
+    "Math Olympiad": {
+        "description": "Solve challenging math problems and prepare for competitions",
+        "schedule": "Wednesdays, 3:30 PM - 4:30 PM",
+        "max_participants": 12,
+        "participants": ["harper@mergington.edu", "james@mergington.edu"]
+    },
+    "Science Club": {
+        "description": "Conduct experiments and explore scientific concepts in depth",
+        "schedule": "Fridays, 3:30 PM - 4:30 PM",
+        "max_participants": 14,
+        "participants": ["ella@mergington.edu", "benjamin@mergington.edu"]
+    },
+    "Volleyball Team": {
+        "description": "Develop serving, spiking, and defensive skills through team play",
+        "schedule": "Mondays and Wednesdays, 4:00 PM - 5:30 PM",
+        "max_participants": 16,
+        "participants": ["oliver@mergington.edu", "sofia@mergington.edu"]
+    },
+    "Track and Field": {
+        "description": "Practice running, jumping, and throwing events for athletic improvement",
+        "schedule": "Tuesdays and Thursdays, 3:30 PM - 5:00 PM",
+        "max_participants": 20,
+        "participants": ["leo@mergington.edu", "zoe@mergington.edu"]
+    },
+    "Photography Club": {
+        "description": "Explore photography techniques, editing, and creative storytelling",
+        "schedule": "Tuesdays, 4:00 PM - 5:30 PM",
+        "max_participants": 18,
+        "participants": ["nora@mergington.edu", "jackson@mergington.edu"]
+    },
+    "Creative Writing Club": {
+        "description": "Write stories, poems, and personal essays in a supportive group",
+        "schedule": "Fridays, 4:00 PM - 5:30 PM",
+        "max_participants": 15,
+        "participants": ["hannah@mergington.edu", "owen@mergington.edu"]
+    },
+    "Debate Society": {
+        "description": "Practice persuasive speaking and argumentation for competitions",
+        "schedule": "Wednesdays, 4:30 PM - 6:00 PM",
+        "max_participants": 16,
+        "participants": ["lucy@mergington.edu", "aaron@mergington.edu"]
+    },
+    "Robotics Workshop": {
+        "description": "Design, build, and program robots for challenges and exhibitions",
+        "schedule": "Thursdays, 4:30 PM - 6:30 PM",
+        "max_participants": 12,
+        "participants": ["ella@mergington.edu", "carter@mergington.edu"]
     }
 }
 
@@ -61,6 +133,10 @@ def signup_for_activity(activity_name: str, email: str):
 
     # Get the specific activity
     activity = activities[activity_name]
+
+    # Check if the student is already signed up
+    if email in activity["participants"]:
+        raise HTTPException(status_code=400, detail="Student already signed up for this activity")
 
     # Add student
     activity["participants"].append(email)
